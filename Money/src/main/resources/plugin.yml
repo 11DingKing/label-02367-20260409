@@ -1,0 +1,39 @@
+name: Money
+version: '${project.version}'
+main: com.money.Money
+api-version: '1.21'
+description: A currency system plugin for Minecraft Paper Server (Java Edition 1.21.x)
+author: MoneyPlugin
+website: https://github.com/money-plugin
+
+# Vault 软依赖 - 如果安装了 Vault 则自动集成
+softdepend:
+  - Vault
+
+commands:
+  money:
+    description: Money plugin main command
+    usage: /<command> [give|request|accept|refuse|opgive|opset|opremove|opreset]
+    aliases: [eco, economy, bal, balance]
+
+permissions:
+  money.balance:
+    description: Allows viewing own balance
+    default: true
+  money.give:
+    description: Allows giving money to other players
+    default: true
+  money.request:
+    description: Allows requesting money from other players
+    default: true
+  money.admin:
+    description: Allows using admin commands
+    default: op
+  money.*:
+    description: All money permissions
+    default: op
+    children:
+      money.balance: true
+      money.give: true
+      money.request: true
+      money.admin: true

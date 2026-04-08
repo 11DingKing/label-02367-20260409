@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  minecraft:
+    build:
+      context: ./Money
+      dockerfile: Dockerfile
+    container_name: money-minecraft-server
+    ports:
+      - "25565:25565"
+      - "25575:25575"
+    environment:
+      - MEMORY=2G
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+      - JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
+    volumes:
+      - minecraft-world:/minecraft/world
+      - minecraft-logs:/minecraft/logs
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    healthcheck:
+      test: ["CMD-SHELL", "python3 /minecraft/rcon.py list | grep -q 'players online'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  # 自动化测试 bot（按需启动）
+  test-bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    container_name: money-test-bot
+    environment:
+      - MC_HOST=minecraft
+      - MC_PORT=25565
+      - RCON_HOST=minecraft
+      - RCON_PORT=25575
+      - RCON_PASS=money123
+    depends_on:
+      minecraft:
+        condition: service_healthy
+    profiles:
+      - test
+    restart: "no"
+
+volumes:
+  minecraft-world:
+    driver: local
+  minecraft-logs:
+    driver: local

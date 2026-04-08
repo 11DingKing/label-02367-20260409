@@ -1,0 +1,11 @@
+{
+  "name": "money-test-bot",
+  "version": "1.0.0",
+  "description": "Minecraft bot for Money plugin testing",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.23.0"
+  }
+}
