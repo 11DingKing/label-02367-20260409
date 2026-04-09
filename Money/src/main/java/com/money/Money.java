@@ -23,7 +23,7 @@ import java.util.logging.Level;
  * 1.21.10 是基岩版 (Bedrock Edition) 的版本号格式
  * 本插件适用于 Java 版 Paper 服务器 1.21.x
  */
-public class Money extends JavaPlugin {
+public class Money extends JavaPlugin implements PluginInterface {
 
     private static Money instance;
     private ConfigManager configManager;

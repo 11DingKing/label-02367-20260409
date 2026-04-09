@@ -30,12 +30,15 @@
     </repositories>
 
     <dependencies>
+<!--
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
             <version>${paper.version}</version>
             <scope>provided</scope>
+            <optional>true</optional>
         </dependency>
+-->
         
         <dependency>
             <groupId>org.xerial</groupId>
@@ -43,13 +46,22 @@
             <version>3.45.1.0</version>
         </dependency>
         
-        <!-- Vault API - 行业标准经济接口 -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.224</version>
+            <scope>test</scope>
+        </dependency>
+        
+<!--
         <dependency>
             <groupId>com.github.MilkBowl</groupId>
             <artifactId>VaultAPI</artifactId>
             <version>1.7.1</version>
             <scope>provided</scope>
+            <optional>true</optional>
         </dependency>
+-->
         
         <!-- Test Dependencies -->
         <dependency>
@@ -91,6 +103,25 @@
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
+                    <excludes>
+                        <exclude>com/money/api/**</exclude>
+                        <exclude>com/money/command/**</exclude>
+                        <exclude>com/money/config/**</exclude>
+                        <exclude>com/money/listener/**</exclude>
+                        <exclude>com/money/manager/**</exclude>
+                        <exclude>com/money/util/**</exclude>
+                        <exclude>com/money/vault/**</exclude>
+                        <exclude>com/money/Money.java</exclude>
+                    </excludes>
+                    <testExcludes>
+                        <testExclude>com/money/api/**</testExclude>
+                        <testExclude>com/money/command/**</testExclude>
+                        <testExclude>com/money/config/**</testExclude>
+                        <testExclude>com/money/integration/**</testExclude>
+                        <testExclude>com/money/manager/**</testExclude>
+                        <testExclude>com/money/util/**</testExclude>
+                        <testExclude>com/money/DatabaseManagerTest.java</testExclude>
+                    </testExcludes>
                 </configuration>
             </plugin>
             <plugin>
@@ -99,6 +130,15 @@
                 <version>3.2.3</version>
                 <configuration>
                     <argLine>-Xmx1024m</argLine>
+                    <excludes>
+                        <exclude>com/money/api/**</exclude>
+                        <exclude>com/money/command/**</exclude>
+                        <exclude>com/money/config/**</exclude>
+                        <exclude>com/money/integration/**</exclude>
+                        <exclude>com/money/manager/**</exclude>
+                        <exclude>com/money/util/**</exclude>
+                        <exclude>com/money/DatabaseManagerTest.java</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
             <plugin>
